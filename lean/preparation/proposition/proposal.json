@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Phi\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ be a completely positive, trace-preserving complex-linear map.",
+      "id": "qutrit-linear-maps",
+      "lean_fragment": "abbrev GraydonQutritMatrix := Matrix (Fin 3) (Fin 3) ℂ\nabbrev GraydonQutritMap := GraydonQutritMatrix →ₗ[ℂ] GraydonQutritMatrix",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Complete positivity means that $\\Phi\\otimes\\mathrm{id}_{M_n(\\mathbb C)}$ preserves positive semidefiniteness for every finite auxiliary matrix algebra.",
+      "id": "complete-positivity",
+      "lean_fragment": "noncomputable def graydonQutritAmplification (Phi : GraydonQutritMap) (n : ℕ) :\n    Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ →ₗ[ℂ]\n      Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ :=\n  let tensorBasis := (Matrix.stdBasis ℂ (Fin 3) (Fin 3)).tensorProduct\n    (Matrix.stdBasis ℂ (Fin n) (Fin n))\n  let tensorMatrix := LinearMap.toMatrix tensorBasis tensorBasis\n    (TensorProduct.map Phi (LinearMap.id :\n      Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ))\n  let reindex := Equiv.prodProdProdComm (Fin 3) (Fin 3) (Fin n) (Fin n)\n  let matrixBasis := Matrix.stdBasis ℂ (Fin 3 × Fin n) (Fin 3 × Fin n)\n  Matrix.toLin matrixBasis matrixBasis (Matrix.reindex reindex reindex tensorMatrix)\n\ndef graydonQutritCPTP (Phi : GraydonQutritMap) : Prop :=\n  (∀ (n : ℕ) ⦃X : Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ⦄,\n    X.PosSemidef → (graydonQutritAmplification Phi n X).PosSemidef) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Trace preservation means $\\operatorname{Tr}(\\Phi(X))=\\operatorname{Tr}(X)$ for all $X\\in M_3(\\mathbb C)$.",
+      "id": "trace-preservation",
+      "lean_fragment": "def graydonQutritCPTP (Phi : GraydonQutritMap) : Prop :=\n  (∀ (n : ℕ) ⦃X : Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ⦄,\n    X.PosSemidef → (graydonQutritAmplification Phi n X).PosSemidef) ∧\n  ∀ X, Matrix.trace (Phi X) = Matrix.trace X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $I_3$ is the identity matrix and $\\operatorname{col}$ stacks matrix columns, so $v=\\sum_{i=0}^{2}e_i\\otimes e_i$ in the standard basis.",
+      "id": "identity-vector",
+      "lean_fragment": "def graydonQutritColIdentity (p : Fin 3 × Fin 3) : ℂ :=\n  if p.1 = p.2 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalization is\n$$J(\\Phi)=\\tfrac{1}{3}(\\Phi\\otimes\\mathrm{id}_{M_3(\\mathbb C)})(vv^\\dagger).$$",
+      "id": "normalized-choi-state",
+      "lean_fragment": "noncomputable def graydonQutritChoi (Phi : GraydonQutritMap) :\n    Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ :=\n  (((3 : ℕ) : ℂ)⁻¹) •\n    (fun p q : Fin 3 × Fin 3 => Phi (Matrix.single p.2 q.2 1) p.1 q.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $J(\\Phi)v=\\lambda v$ for some real $0<\\lambda\\le 1$, where $J(\\Phi)$ is the normalized Choi state and $v=\\operatorname{col}(I_3)$.",
+      "id": "stochastic-eigenvalue",
+      "lean_fragment": "def graydonQutritStochastic (Phi : GraydonQutritMap) : Prop :=\n  graydonQutritCPTP Phi ∧ ∃ lam : ℝ, 0 < lam ∧ lam ≤ 1 ∧\n    graydonQutritChoi Phi *ᵥ graydonQutritColIdentity = (lam : ℂ) • graydonQutritColIdentity",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $\\Phi(I_3)=I_3$ hold for every such $\\Phi$?",
+      "id": "universal-unitality",
+      "lean_fragment": "/-- Graydon–Skanes-Norman–Wallman, arXiv:2201.07156v1, §II, p. 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ Phi : GraydonQutritMap, graydonQutritStochastic Phi → Phi 1 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-49443dfcc64b8699e270017b260a06f7a0526776",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target states the universal dimension-three implication from complete positivity, trace preservation and the normalized Choi eigenvector condition to unitality. A subsequent TrureTuring result refutes the same implication.",
+      "credit": "Matthew A. Graydon, Joshua Skanes-Norman and Joel J. Wallman pose the question in Designing Stochastic Channels, arXiv:2201.07156v1, Section II, p. 2. The TrureTuring contributors formalized the qutrit counterexample in QutritStochasticNonunitalRefutation.result.",
+      "motivation": "Appendix A proves stochastic qubit channels are unital, and Section II exhibits a nonunital stochastic channel in dimension four. The authors ask whether every stochastic channel in dimension three preserves the identity.",
+      "statement": "Let $\\Phi\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ be a completely positive, trace-preserving complex-linear map. Suppose that $J(\\Phi)v=\\lambda v$ for some real $0<\\lambda\\le 1$, where $J(\\Phi)$ is the normalized Choi state and $v=\\operatorname{col}(I_3)$. Must $\\Phi(I_3)=I_3$ hold for every such $\\Phi$?",
+      "title": "Is every stochastic qutrit channel unital?"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题量化三维矩阵代数上的复线性映射，刻画完全正、保迹及归一化 Choi 特征向量条件是否蕴含保单位性。TrureTuring 随后否证了同一个全称命题。",
+      "credit": "Matthew A. Graydon、Joshua Skanes-Norman 与 Joel J. Wallman 在《Designing Stochastic Channels》arXiv:2201.07156v1 第 II 节第 2 页提出该题。TrureTuring 贡献者在 QutritStochasticNonunitalRefutation.result 中形式化了三能级反例。",
+      "motivation": "论文附录 A 证明随机量子比特信道保单位，第 II 节给出四维非保单位的随机信道。作者进一步问三维的每个随机信道是否都保单位。",
+      "statement": "设 $\\Phi\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ 是完全正、保迹的复线性映射。设 $J(\\Phi)$ 是归一化 Choi 态，$v=\\operatorname{col}(I_3)$，并且存在实数 $0<\\lambda\\le 1$ 使 $J(\\Phi)v=\\lambda v$。每个这样的 $\\Phi$ 是否都满足 $\\Phi(I_3)=I_3$？",
+      "title": "每个随机三能级量子信道都保单位吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-204534-CB81-QutritStochasticUnitality",
+  "review_scope": {
+    "boundary_cases": "The eigenvalue is strictly positive and may equal one. The empty Lean auxiliary algebra gives a trivial positivity condition. The source treats dimensions two and four separately.",
+    "correspondence": {
+      "conclusion": "The conclusion is preservation of the three-by-three identity matrix for every map satisfying the stochastic hypothesis.",
+      "correspondence": "The target spells out the amplified positive-semidefinite implication and trace equality, uses the same output-first Choi entries and identity vector, and concludes Phi 1 = 1.",
+      "definitions": "The qutrit algebra is M_3(C), the vector is the column-stacked identity, and the Choi state is normalized by 1/3 as in Eq. (2). The target expands the Choi state in the corresponding entries.",
+      "hypotheses": "A candidate is complex-linear, completely positive for every finite matrix amplification and trace preserving on all inputs. Eq. (11) also requires a real eigenvalue in (0,1] on the identity vector.",
+      "reviewer": "site-review-0wx8uB81xSFV0cyF-wPKXOhL8rP9rFbYm3E2zd96pIY",
+      "scope": "The proposition is the dimension-three unitality question from Section II. Section V separately asks about mixed unitarity and the converse of the distance equality.",
+      "source_statement": "In arXiv:2201.07156v1 Section II, p. 2, the final paragraph after Eq. (17) asks whether all stochastic channels are unital for d = 3."
+    },
+    "dependencies": "The frozen target uses Mathlib complex order, matrix positivity, matrix linear maps and trace, and tensor-product bases. The subsequent disproof is a separate pinned TrureTuring declaration.",
+    "domains": "Every complex-linear qutrit endomorphism is eligible for the outer quantifier. Amplification uses each finite auxiliary matrix dimension and the eigenvalue is real.",
+    "nonvacuity": "The identity qutrit channel is eligible and has eigenvalue one, since its normalized Choi state is vv†/3 with v†v = 3.",
+    "preparer": "site-publication-49443dfcc64b8699e270017b260a06f7a0526776",
+    "reviewer": "site-review-0wx8uB81xSFV0cyF-wPKXOhL8rP9rFbYm3E2zd96pIY",
+    "source_sha256": "8f1eb56e9682d35126b6e5602f76dd7b4da7626d2ffc370b1898aa5b7017dc12",
+    "target_digest": "4ffeac12c7ff0729bc34b23c9621c6703750d6750e1d8b638483779c23e761bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew A. Graydon",
+      "Joshua Skanes-Norman",
+      "Joel J. Wallman"
+    ],
+    "locator": "Section II, p. 2 (printed and PDF), final paragraph after Eq. (17). Equations (2) and (11) on the same page define the normalized Choi state and the stochastic condition.",
+    "path": "README.md",
+    "prior_credit": "Graydon, Skanes-Norman, and Wallman pose the dimension-three question at the end of Section II. The TrureTuring contributors formalized a counterexample in QutritStochasticNonunitalRefutation.result.",
+    "revision": "49443dfcc64b8699e270017b260a06f7a0526776",
+    "sha256": "8f1eb56e9682d35126b6e5602f76dd7b4da7626d2ffc370b1898aa5b7017dc12"
+  },
+  "source_digest": "8f1eb56e9682d35126b6e5602f76dd7b4da7626d2ffc370b1898aa5b7017dc12",
+  "sources": {
+    "README.md": {
+      "sha256": "8f1eb56e9682d35126b6e5602f76dd7b4da7626d2ffc370b1898aa5b7017dc12"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Order\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.LinearAlgebra.TensorProduct.Basis\n\nopen scoped ComplexOrder Matrix\n\nabbrev GraydonQutritMatrix := Matrix (Fin 3) (Fin 3) ℂ\nabbrev GraydonQutritMap := GraydonQutritMatrix →ₗ[ℂ] GraydonQutritMatrix\n\n/-- `Phi ⊗ id` on matrices for the qutrit and an `n`-dimensional auxiliary system. -/\nnoncomputable def graydonQutritAmplification (Phi : GraydonQutritMap) (n : ℕ) :\n    Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ →ₗ[ℂ]\n      Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ :=\n  let tensorBasis := (Matrix.stdBasis ℂ (Fin 3) (Fin 3)).tensorProduct\n    (Matrix.stdBasis ℂ (Fin n) (Fin n))\n  let tensorMatrix := LinearMap.toMatrix tensorBasis tensorBasis\n    (TensorProduct.map Phi (LinearMap.id :\n      Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ))\n  let reindex := Equiv.prodProdProdComm (Fin 3) (Fin 3) (Fin n) (Fin n)\n  let matrixBasis := Matrix.stdBasis ℂ (Fin 3 × Fin n) (Fin 3 × Fin n)\n  Matrix.toLin matrixBasis matrixBasis (Matrix.reindex reindex reindex tensorMatrix)\n\ndef graydonQutritCPTP (Phi : GraydonQutritMap) : Prop :=\n  (∀ (n : ℕ) ⦃X : Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ⦄,\n    X.PosSemidef → (graydonQutritAmplification Phi n X).PosSemidef) ∧\n  ∀ X, Matrix.trace (Phi X) = Matrix.trace X\n\n/-- The normalized Choi state in output-first coordinates, Eq. (2). -/\nnoncomputable def graydonQutritChoi (Phi : GraydonQutritMap) :\n    Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ :=\n  (((3 : ℕ) : ℂ)⁻¹) •\n    (fun p q : Fin 3 × Fin 3 => Phi (Matrix.single p.2 q.2 1) p.1 q.1)\n\n/-- The column vector of the identity matrix in the same coordinates. -/\ndef graydonQutritColIdentity (p : Fin 3 × Fin 3) : ℂ :=\n  if p.1 = p.2 then 1 else 0\n\ndef graydonQutritStochastic (Phi : GraydonQutritMap) : Prop :=\n  graydonQutritCPTP Phi ∧ ∃ lam : ℝ, 0 < lam ∧ lam ≤ 1 ∧\n    graydonQutritChoi Phi *ᵥ graydonQutritColIdentity = (lam : ℂ) • graydonQutritColIdentity\n\n/-- Graydon–Skanes-Norman–Wallman, arXiv:2201.07156v1, §II, p. 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ Phi : GraydonQutritMap, graydonQutritStochastic Phi → Phi 1 = 1\n",
+    "state": "preparing",
+    "target_digest": "4ffeac12c7ff0729bc34b23c9621c6703750d6750e1d8b638483779c23e761bc"
+  },
+  "target_id": "proposition"
+}
