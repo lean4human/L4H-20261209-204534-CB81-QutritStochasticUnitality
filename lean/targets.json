@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-204534-CB81-QutritStochasticUnitality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Phi\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ be a completely positive, trace-preserving complex-linear map. Suppose that $J(\\Phi)v=\\lambda v$ for some real $0<\\lambda\\le 1$, where $J(\\Phi)$ is the normalized Choi state and $v=\\operatorname{col}(I_3)$. Must $\\Phi(I_3)=I_3$ hold for every such $\\Phi$?",
+          "title": "Is every stochastic qutrit channel unital?",
+          "value": "Dimension three is the first dimension beyond qubits, for which Appendix A, Theorem 5 establishes stochastic-channel unitality. Section II gives a nonunital example in dimension four, so the qutrit question tests the reach of the Choi eigenvector condition in between."
+        },
+        "zh": {
+          "statement": "设 $\\Phi\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ 是完全正、保迹的复线性映射。设 $J(\\Phi)$ 是归一化 Choi 态，$v=\\operatorname{col}(I_3)$，并且存在实数 $0<\\lambda\\le 1$ 使 $J(\\Phi)v=\\lambda v$。每个这样的 $\\Phi$ 是否都满足 $\\Phi(I_3)=I_3$？",
+          "title": "每个随机三能级量子信道都保单位吗？",
+          "value": "三维是量子比特之上的最小维数。附录 A 的定理 5 证明了随机量子比特信道的保单位性，第 II 节给出了四维非保单位的例子。三能级问题考察 Choi 特征向量条件在这两种维数之间是否蕴含保单位性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew A. Graydon",
+          "Joshua Skanes-Norman",
+          "Joel J. Wallman"
+        ],
+        "locator": "Section II, p. 2 (printed and PDF), final paragraph after Eq. (17). Equations (2) and (11) on the same page define the normalized Choi state and the stochastic condition.",
+        "path": "README.md",
+        "prior_credit": "Graydon, Skanes-Norman, and Wallman pose the dimension-three question at the end of Section II. The TrureTuring contributors formalized a counterexample in QutritStochasticNonunitalRefutation.result.",
+        "revision": "49443dfcc64b8699e270017b260a06f7a0526776",
+        "sha256": "8f1eb56e9682d35126b6e5602f76dd7b4da7626d2ffc370b1898aa5b7017dc12"
+      },
+      "state": "preparing",
+      "target_digest": "4ffeac12c7ff0729bc34b23c9621c6703750d6750e1d8b638483779c23e761bc"
+    }
+  }
 }
