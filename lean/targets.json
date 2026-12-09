@@ -24,6 +24,30 @@
           "value": "三维是量子比特之上的最小维数。附录 A 的定理 5 证明了随机量子比特信道的保单位性，第 II 节给出了四维非保单位的例子。三能级问题考察 Choi 特征向量条件在这两种维数之间是否蕴含保单位性。"
         }
       },
+      "review": {
+        "boundary_cases": "The eigenvalue is strictly positive and may equal one. The empty Lean auxiliary algebra gives a trivial positivity condition. The source treats dimensions two and four separately.",
+        "correspondence": {
+          "conclusion": "The conclusion is preservation of the three-by-three identity matrix for every map satisfying the stochastic hypothesis.",
+          "correspondence": "The target spells out the amplified positive-semidefinite implication and trace equality, uses the same output-first Choi entries and identity vector, and concludes Phi 1 = 1.",
+          "definitions": "The qutrit algebra is M_3(C), the vector is the column-stacked identity, and the Choi state is normalized by 1/3 as in Eq. (2). The target expands the Choi state in the corresponding entries.",
+          "hypotheses": "A candidate is complex-linear, completely positive for every finite matrix amplification and trace preserving on all inputs. Eq. (11) also requires a real eigenvalue in (0,1] on the identity vector.",
+          "reviewer": "site-review-0wx8uB81xSFV0cyF-wPKXOhL8rP9rFbYm3E2zd96pIY",
+          "scope": "The proposition is the dimension-three unitality question from Section II. Section V separately asks about mixed unitarity and the converse of the distance equality.",
+          "source_statement": "In arXiv:2201.07156v1 Section II, p. 2, the final paragraph after Eq. (17) asks whether all stochastic channels are unital for d = 3."
+        },
+        "dependencies": "The frozen target uses Mathlib complex order, matrix positivity, matrix linear maps and trace, and tensor-product bases. The subsequent disproof is a separate pinned TrureTuring declaration.",
+        "domains": "Every complex-linear qutrit endomorphism is eligible for the outer quantifier. Amplification uses each finite auxiliary matrix dimension and the eigenvalue is real.",
+        "evidence": {
+          "audit_sha256": "3b93816ab65eefe75d44e2a26608ce78d3cdf137c7e78d90198786cbc1bdba51",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee487ce92f52d38dbce135bac6456be8ecc3bfbc7b4ead6b07d7ef661c947f88"
+        },
+        "nonvacuity": "The identity qutrit channel is eligible and has eigenvalue one, since its normalized Choi state is vv†/3 with v†v = 3.",
+        "preparer": "site-publication-49443dfcc64b8699e270017b260a06f7a0526776",
+        "reviewer": "site-review-0wx8uB81xSFV0cyF-wPKXOhL8rP9rFbYm3E2zd96pIY",
+        "source_sha256": "8f1eb56e9682d35126b6e5602f76dd7b4da7626d2ffc370b1898aa5b7017dc12",
+        "target_digest": "4ffeac12c7ff0729bc34b23c9621c6703750d6750e1d8b638483779c23e761bc"
+      },
       "source": {
         "authors": [
           "Matthew A. Graydon",
@@ -36,7 +60,7 @@
         "revision": "49443dfcc64b8699e270017b260a06f7a0526776",
         "sha256": "8f1eb56e9682d35126b6e5602f76dd7b4da7626d2ffc370b1898aa5b7017dc12"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4ffeac12c7ff0729bc34b23c9621c6703750d6750e1d8b638483779c23e761bc"
     }
   }
