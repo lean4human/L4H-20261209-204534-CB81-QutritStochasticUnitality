@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The system index is Fin 3 throughout the claim. The arbitrary natural number used for amplification is the auxiliary dimension.",
+      "clause": "qutrit-linear-maps",
+      "conclusion": "Each eligible map is required to take the three-by-three identity matrix to that same identity.",
+      "definitions": "GraydonQutritMatrix is Matrix (Fin 3) (Fin 3) ℂ and GraydonQutritMap is its complex-linear endomorphism type.",
+      "dependencies": "The matrix and linear map types come from Mathlib. The finite index gives the full matrix algebra of the stated dimension.",
+      "hypotheses": "The chosen map is subject to the channel and Choi conditions through graydonQutritStochastic in the outer implication.",
+      "nonvacuity": "The identity endomorphism on the qutrit matrices inhabits the carrier and satisfies the stochastic hypotheses at eigenvalue one.",
+      "quantifiers": "The outer universal quantifier ranges over every complex-linear endomorphism of the fixed qutrit matrix space.",
+      "scope_and_credit": "The source authors fix d = 3 in the p. 2 question. The TrureTuring citation supplies the later refutation of that quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 1 part includes ordinary positivity. At n = 0 the product index is empty and the positivity condition is automatic.",
+      "clause": "complete-positivity",
+      "conclusion": "The image graydonQutritAmplification Phi n X must be positive semidefinite for every such input at every finite size.",
+      "definitions": "The amplification takes TensorProduct.map Phi LinearMap.id in tensor standard bases and reindexes the operator to product row and column indices.",
+      "dependencies": "The clause uses Mathlib tensor-product bases, matrix reindexing and Matrix.PosSemidef on complex matrices.",
+      "hypotheses": "The first conjunct of graydonQutritCPTP takes X.PosSemidef as the premise for each amplified input matrix.",
+      "nonvacuity": "For the identity map on qutrit matrices, amplification acts identically in every finite matrix algebra and preserves the positive cone.",
+      "quantifiers": "For each auxiliary dimension n and each matrix on Fin 3 × Fin n, the condition applies whenever its input is positive semidefinite.",
+      "scope_and_credit": "Section II uses complete positivity in the definition of stochastic channels. The manuscript spells out the finite-dimensional channel condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero, singular, and non-Hermitian matrices all belong to the trace-preservation domain.",
+      "clause": "trace-preservation",
+      "conclusion": "For every X, the trace of its image Phi X equals the trace of the original X.",
+      "definitions": "Matrix.trace is the sum of the diagonal entries on the qutrit space, with its value in the complex scalars.",
+      "dependencies": "This condition uses Mathlib Matrix.trace and the finite-dimensional linear map application. The paper uses the equivalent Kraus criterion in Eq. (10).",
+      "hypotheses": "Trace preservation is the second conjunct of graydonQutritCPTP and accompanies complete positivity in the stochastic premise.",
+      "nonvacuity": "The identity channel satisfies the trace equality on every X by sending X to itself.",
+      "quantifiers": "The trace equality is quantified independently over all complex three-by-three matrices X for the fixed candidate map.",
+      "scope_and_credit": "Section II treats trace preservation as part of CPTP, while the unitality question asks about preservation of the identity matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equal-index pairs (0,0), (1,1), and (2,2) each have coefficient one. All six unequal-index pairs have coefficient zero.",
+      "clause": "identity-vector",
+      "conclusion": "The same identity vector appears on each side of the stipulated Choi eigen-equation.",
+      "definitions": "The column-stacked identity has component one on each diagonal pair and zero off the diagonal, exactly as graydonQutritColIdentity.",
+      "dependencies": "The standard basis of the qutrit space and its tensor product fix the vector coordinates. The Lean definition uses equality on Fin 3.",
+      "hypotheses": "This is the vector used in the eigenvector condition and in the rank-one input to the normalized Choi formula.",
+      "nonvacuity": "The coefficient at (0,0) equals one, so the vector genuinely constrains the Choi spectrum through its eigen-equation.",
+      "quantifiers": "The vector is fixed once the qutrit dimension and basis are fixed. Its entries are indexed by all pairs in Fin 3 × Fin 3.",
+      "scope_and_credit": "Section II defines col as column-stacking before Eq. (2) and uses col of the identity in both Eqs. (2) and (11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalizing dimension is the system size three and is nonzero. The resulting Choi matrix has nine rows and nine columns.",
+      "clause": "normalized-choi-state",
+      "conclusion": "graydonQutritChoi supplies the normalized matrix J(Phi) that acts on the identity vector in the stochastic premise.",
+      "definitions": "The outer product of v expands as the sum of E_ab ⊗ E_ab. Acting on the first factor gives entry Phi(E_p.2,q.2)(p.1,q.1), scaled by one third.",
+      "dependencies": "Matrix.single gives the unscaled input matrix unit, and complex scalar multiplication supplies the inverse of three in the entry formula.",
+      "hypotheses": "The Choi construction is defined for any qutrit linear map. In the proposition it is used under the CPTP channel hypothesis.",
+      "nonvacuity": "For the identity channel J is vv† divided by three, and v†v = 3 gives eigenvalue one on the identity vector.",
+      "quantifiers": "For each candidate Phi the formula specifies all entries of its Choi matrix, indexed by two row and two column coordinates.",
+      "scope_and_credit": "The normalization and placement of Phi in the tensor product come from Eq. (2) of the pinned arXiv version at d = 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities exclude lambda = 0 and all negative values, allow lambda = 1, and exclude values above 1.",
+      "clause": "stochastic-eigenvalue",
+      "conclusion": "The whole stochastic condition is the antecedent of the universal unitality implication.",
+      "definitions": "Matrix-vector multiplication applies the normalized Choi state. The real witness is cast to ℂ for scalar multiplication of the vector.",
+      "dependencies": "The eigen-equation uses graydonQutritChoi and graydonQutritColIdentity together with the complex scalar action and real order.",
+      "hypotheses": "graydonQutritStochastic conjoins CPTP with the existential real witness, both numerical bounds, and the same vector equation.",
+      "nonvacuity": "The identity channel supplies lambda = 1. The fixed upstream counterexample supplies an interior witness at lambda = 1/2.",
+      "quantifiers": "For each map satisfying the channel conditions, stochasticity asks for the existence of a real eigenvalue for the specified identity vector.",
+      "scope_and_credit": "Eq. (11) defines the hypothesis used by the authors. TrureTuring result invokes a witness satisfying both bounds and CPTP.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The qutrit claim fixes d = 3. Appendix A Theorem 5 covers d = 2, and Eqs. (14)–(17) exhibit a channel in d = 4.",
+      "clause": "universal-unitality",
+      "conclusion": "The registered proposition asks whether every stochastic qutrit map obeys Phi(I_3) = I_3. Its negation is the conclusion of the fixed result.",
+      "definitions": "The symbol 1 in Phi 1 = 1 is the identity of the three-by-three matrix algebra and expresses unitality.",
+      "dependencies": "The implication refers to graydonQutritStochastic and uses equality of qutrit matrices. The target defines the proposition before importing any solution.",
+      "hypotheses": "Every candidate for the implication must satisfy graydonQutritStochastic, including complete positivity, trace preservation, and the Choi condition.",
+      "nonvacuity": "The identity channel gives an eligible map and the fixed TrureTuring result gives an eligible map whose identity output has entry 7/4 at (0,0).",
+      "quantifiers": "The question quantifies over every qutrit map and places the stochastic hypothesis inside the universal implication.",
+      "scope_and_credit": "Graydon, Skanes-Norman, and Wallman explicitly pose this question after Eq. (17). The subsequent fixed TrureTuring declaration refutes it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee487ce92f52d38dbce135bac6456be8ecc3bfbc7b4ead6b07d7ef661c947f88",
+  "repository": "lean4human/L4H-20261209-204534-CB81-QutritStochasticUnitality",
+  "reviewer_operation": "site-review-0wx8uB81xSFV0cyF-wPKXOhL8rP9rFbYm3E2zd96pIY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two request locales and the frozen manuscript include the entire d = 3 unitality question from the last paragraph of Section II. The paired excerpts account for the complex-linear carrier, complete positivity, trace preservation, the fixed identity vector, Eq. (2) normalization, Eq. (11) with both eigenvalue bounds and the universal identity-preservation conclusion. These conditions appear in the same implication in the frozen Lean target. Section V formulates two separate questions with their own scopes.",
+  "source_digest": "8f1eb56e9682d35126b6e5602f76dd7b4da7626d2ffc370b1898aa5b7017dc12",
+  "target_id": "proposition"
+}
